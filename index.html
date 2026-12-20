@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<title>Жау емшек 2022–2026</title>
+<meta name="claude:search" content="Итоги группового чата за все годы, 2022–2026, в формате stories. В начале выбираешь себя и в конце видишь свои личные цифры. Вертикальные экраны листаются тапом, статистика приходит сообщениями-пузырями с анимацией печатания, как в тёмной теме мессенджера на iPhone. Похоже на Telegram Wrapped или Spotify Wrapped, со звуками и кнопкой выключения звука.">
+<style>
+:root{color-scheme:dark;--bg:#17212b;--deep:#0e1621;--in:#222e3b;--out:#2b5278;--ink:#fff;--dim:#7d8b99;--acc:#2AABEE;--link:#6ab3f3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:var(--ink);font:16px/1.35 -apple-system,"SF Pro Text",BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden;display:grid;place-items:center;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#st{position:relative;height:100%;width:min(100vw,calc(100dvh * 9 / 16));background:var(--bg);overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+@media(min-aspect-ratio:10/16){#st{height:min(100dvh,920px);width:min(100vw,calc(min(100dvh,920px) * 9 / 16));border-radius:18px}}
+#bars{display:flex;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0}
+#bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+#bars b{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+header{display:flex;align-items:center;gap:11px;padding:10px 12px 10px 16px;border-bottom:.5px solid rgba(0,0,0,.35)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:600;font-size:15px;flex:none}
+.hd{flex:1}
+.hd b{display:block;font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.hd span{font-size:13.5px;color:var(--dim)}
+.hd span.ty{color:var(--link)}
+#mute{width:44px;height:44px;border:0;background:none;color:var(--dim);display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
+#mute:focus-visible{outline:2px solid var(--acc)}
+#chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:12px 10px calc(env(safe-area-inset-bottom,0px) + 18px);overflow:hidden}
+.m{max-width:84%;align-self:flex-start;background:var(--in);border-radius:18px 18px 18px 6px;padding:7px 12px;font-size:16.5px;line-height:1.32;transform-origin:0 100%;position:relative}
+.m.o{align-self:flex-end;background:var(--out);border-radius:18px 18px 6px 18px;transform-origin:100% 100%}
+.t{float:right;margin:7px 0 -3px 10px;font-size:12px;color:var(--dim);display:inline-flex;gap:3px;align-items:center;line-height:1}
+.o .t{color:#7ea9d2}
+.o .t svg{color:var(--link)}
+.big{padding:10px 16px 8px}
+.big .n{display:block;font-weight:700;font-size:clamp(54px,18vw,92px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#fff}
+.big .n.s{font-size:clamp(40px,12.5vw,64px);letter-spacing:-.035em}
+.big .c{display:block;margin-top:6px;color:#c9d4de;font-size:15.5px}
+.nm{display:block;font-weight:600;font-size:14.5px;color:var(--link);margin-bottom:1px}
+b.nm{display:inline;font-size:inherit}
+.poll,.hrs{width:84%}
+.pr{margin:9px 0 2px}
+.pr div{display:flex;justify-content:space-between;font-size:15px}
+.pr div span{color:#c9d4de;font-variant-numeric:tabular-nums}
+.pr i{display:block;height:4px;border-radius:2px;background:var(--link);margin-top:4px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.hb{display:flex;align-items:flex-end;gap:2px;height:84px;margin:10px 0 4px}
+.hb i{flex:1;background:#3b4b5c;border-radius:2px 2px 0 0;height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.hb i.a{background:var(--acc)}
+.hl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.voice{display:flex;align-items:center;gap:10px}
+.pl{width:40px;height:40px;border-radius:50%;background:var(--link);display:grid;place-items:center;flex:none}
+.wf{display:flex;align-items:center;gap:2px;height:24px}
+.wf i{width:3px;border-radius:2px;background:var(--link)}
+.rnd{width:150px;height:150px;border-radius:50%;background:#2a3a4b;align-self:flex-start;display:grid;place-items:center;text-align:center;transform-origin:0 100%;border:3px solid var(--link);flex:none}
+.rnd b{display:block;font-size:44px;letter-spacing:-.04em;line-height:1}
+.rnd span{font-size:13px;color:#c9d4de}
+.rx{display:inline-flex;align-items:center;gap:5px;background:#2f4155;border-radius:14px;padding:3px 9px;font-size:14px;margin-top:6px}
+.aw b{color:var(--link);font-weight:600}
+.ty3{display:flex;gap:4px;padding:13px 14px}
+.ty3 i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:tp 1.2s infinite}
+.ty3 i:nth-child(2){animation-delay:.15s}.ty3 i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+#cov{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5;transition:opacity .35s}
+#cov .av{width:96px;height:96px;font-size:34px;margin-bottom:18px}
+#cov h1{margin:0;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+#cov p{margin:8px 0 0;color:var(--dim);font-size:16px}
+#go{margin-top:36px;font-size:16px;color:var(--dim)}
+#who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;max-width:340px}
+#who button,#anon{font:inherit;font-size:16px;color:var(--link);font-weight:500;background:rgba(106,179,243,.12);border:0;border-radius:22px;padding:11px 18px;cursor:pointer;min-height:44px}
+#who button:active,#anon:active{transform:scale(.96);background:rgba(106,179,243,.22)}
+#anon{margin-top:14px;background:none;color:var(--dim);font-size:15px}
+#who button:focus-visible,#anon:focus-visible{outline:2px solid var(--acc)}
+.fin{align-self:stretch;max-width:none;text-align:center;background:none;padding:6px 8px 4px}
+.fin .l{text-wrap:balance;font-size:clamp(26px,7.4vw,36px);line-height:1.12;letter-spacing:-.025em;font-weight:700}
+#again{align-self:center;margin-top:12px;font:inherit;font-size:16px;color:var(--link);background:rgba(106,179,243,.12);border:0;border-radius:22px;padding:11px 20px;cursor:pointer;opacity:0}
+@media(prefers-reduced-motion:reduce){.ty3 i{animation:none}.pr i,.hb i{transition:none}}
+</style>
+</head>
+<body>
+<div id="st">
+  <div id="bars"></div>
+  <header>
+    <div class="av">ЖЕ</div>
+    <div class="hd"><b>жау емшек</b><span id="sub">итоги 2022–2026</span></div>
+    <button id="mute" aria-label="Выключить звук"></button>
+  </header>
+  <div id="chat" aria-live="polite"></div>
+  <div id="cov">
+    <div class="av">ЖЕ</div>
+    <h1>жау емшек<br>2022–2026</h1>
+    <p>7 участников · пять лет в чате</p>
+    <div id="go">Нажми на себя, чтобы начать</div>
+    <div id="who"></div>
+    <button id="anon">Смотреть без имени</button>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const st=$('#st'),chat=$('#chat'),sub=$('#sub'),bars=$('#bars'),cov=$('#cov'),mute=$('#mute');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick='<svg width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6l3.2 3.2L11 2"/><path d="M6.5 8.7l.6.5L13.9 2"/></svg>';
+const spk=on=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>'+(on?'<path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>')+'</svg>';
+
+/* ---------- sound: generated with WebAudio, no files ---------- */
+let ac=null,muted=false;
+try{muted=localStorage.getItem('jw-muted')==='1'}catch(e){}
+const setMute=()=>{mute.innerHTML=spk(!muted);mute.setAttribute('aria-label',muted?'Включить звук':'Выключить звук')};
+setMute();
+const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+d)};
+function tone(f,t,d,peak,f2){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,.008,peak,d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+const snd={
+  pop(){tone(520,ac.currentTime,.09,.09,260)},
+  recv(){const t=ac.currentTime;tone(1046.5,t,.11,.045);tone(1568,t+.075,.16,.04)},
+  send(){const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.18|0,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3200,t+.16);const g=ac.createGain();env(g,t,.02,.05,.17);n.connect(f).connect(g).connect(ac.destination);n.start(t)},
+  chord(){const t=ac.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.07;o.frequency.value=f;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(.045,s+.08);g.gain.exponentialRampToValueAtTime(0.0001,t+2.4);o.connect(g).connect(ac.destination);o.start(s);o.stop(t+2.5)})}
+};
+const play=k=>{if(muted||!ac)return;try{if(ac.state==='suspended')ac.resume();snd[k]()}catch(e){}};
+
+/* ---------- spring easing (damping 0.82, response 0.38 s) ---------- */
+function springEase(z,resp,dur){const w=2*Math.PI/resp,wd=w*Math.sqrt(1-z*z),pts=[];for(let i=0;i<=40;i++){const t=i/40*dur;pts.push(+(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))).toFixed(4))}pts[40]=1;return 'linear('+pts.join(',')+')'}
+const EASE=CSS.supports('animation-timing-function','linear(0,1)')?springEase(.82,.38,.7):'cubic-bezier(.2,1.25,.35,1)';
+const appear=(el,o)=>{if(RM){el.animate([{opacity:0},{opacity:1}],{duration:200,fill:'both'});return}
+  el.animate([{opacity:0,transform:`translate(${o?12:-12}px,14px) scale(.86)`},{opacity:1,transform:'none'}],{duration:700,easing:EASE,fill:'both'})};
+
+/* ---------- data: counted from the full export (1 Jan 2022 – 20 Dec 2026) ---------- */
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const people=[['Рамазан',102270],['Мирас',74692],['Данабек',53860],['Азимхан',34887],['Ерасыл',25569],['Рахим',24211],['Арсен',1815]];
+const years=[['2022',107686],['2023',122222],['2024',32309],['2025',21808],['2026',33279]];
+const hours=[23014,15752,4751,1530,382,185,381,1633,2401,2787,5288,8331,11303,16272,15394,16802,15625,18268,18844,20584,24762,29558,32403,31054];
+const ME={"ramazan": {"name": "Рамазан", "n": 102270, "rank": 1, "share": 32.2, "hour": 23, "words": [["ебать", 1209], ["пиздец", 1161], ["сука", 1103]], "emoji": [["😂", 103]], "voice": 300, "round": 1393, "sticker": 727, "photo": 5573, "reacts": 2686, "resp": 7.0, "topday": "2023-09-03", "topdayn": 662, "buddy": ["Мирас", 14042], "days": 1357}, "miras": {"name": "Мирас", "n": 74692, "rank": 2, "share": 23.5, "hour": 22, "words": [["нахуй", 1119], ["ебать", 1034], ["пиздец", 981]], "emoji": [["😂", 208]], "voice": 564, "round": 543, "sticker": 907, "photo": 3161, "reacts": 2995, "resp": 8.0, "topday": "2023-09-04", "topdayn": 543, "buddy": ["Рамазан", 13933], "days": 1525}, "danabek": {"name": "Данабек", "n": 53860, "rank": 3, "share": 17.0, "hour": 22, "words": [["пиздец", 960], ["сука", 854], ["ебать", 617]], "emoji": [["😂", 43]], "voice": 127, "round": 742, "sticker": 702, "photo": 2757, "reacts": 757, "resp": 8.0, "topday": "2023-06-16", "topdayn": 433, "buddy": ["Рамазан", 11860], "days": 1522}, "rakhim": {"name": "Рахим", "n": 24211, "rank": 6, "share": 7.6, "hour": 22, "words": [["джиги", 255], ["завтра", 178], ["кайф", 157]], "emoji": [["❤", 21]], "voice": 80, "round": 303, "sticker": 107, "photo": 1033, "reacts": 863, "resp": 12.0, "topday": "2025-01-09", "topdayn": 173, "buddy": ["Рамазан", 2689], "days": 1308}, "azimkhan": {"name": "Азимхан", "n": 34887, "rank": 4, "share": 11.0, "hour": 22, "words": [["пиздец", 374], ["завтра", 315], ["ебать", 244]], "emoji": [["🎉", 74]], "voice": 16, "round": 602, "sticker": 976, "photo": 809, "reacts": 1114, "resp": 9.0, "topday": "2022-05-01", "topdayn": 357, "buddy": ["Рамазан", 6657], "days": 1402}, "arsen": {"name": "Арсен", "n": 1815, "rank": 7, "share": 0.6, "hour": 0, "words": [["оке", 23], ["могу", 19], ["кайф", 17]], "emoji": [["🤣", 37]], "voice": 0, "round": 4, "sticker": 95, "photo": 54, "reacts": 42, "resp": 9.0, "topday": "2026-06-06", "topdayn": 99, "buddy": ["Рамазан", 283], "days": 142}, "erasyl": {"name": "Ерасыл", "n": 25569, "rank": 5, "share": 8.1, "hour": 22, "words": [["нахуй", 438], ["пиздец", 322], ["рома", 215]], "emoji": [["❤", 17]], "voice": 5, "round": 52, "sticker": 542, "photo": 893, "reacts": 706, "resp": 10.0, "topday": "2022-12-18", "topdayn": 238, "buddy": ["Рамазан", 4528], "days": 1106}};
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const ddm=d=>{const [y,m,dd]=d.split('-');return +dd+' '+MON[m-1]+' '+y};
+const pl=(n,a,b,c)=>{const t=n%10,h=n%100;return n+' '+(t===1&&h!==11?a:t>=2&&t<=4&&(h<12||h>14)?b:c)};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+
+/* slides. k: in | out | big | poll | hrs | voice | rnd | quote | fin */
+const S=[
+ [{k:'in',x:'Ну что, подводим итоги за все годы'},{k:'in',x:'С 1 января 2022 вы написали в чат'},{k:'big',n:317304,c:'сообщения за 5 лет'},{k:'in',x:'В среднем 175 в день. Молчал чат только 158 дней из 1 815'}],
+ [{k:'in',x:'Кто больше всех пишет?'},{k:'big',n:102270,c:'сообщений от Рамазана. Почти треть всего чата'},{k:'poll'},{k:'out',x:'Рамазан, ты вообще спишь?'},{k:'in',x:'Арсен пришёл только в январе 2026, так что он всё равно молодец'}],
+ [{k:'in',x:'Как менялся чат по годам'},{k:'poll',t:'Сообщений за год',rows:'years'},{k:'in',x:'2023-й — рекорд: 122 222. Потом стало тише почти в четыре раза'},{k:'in',x:'А в 2026-м чат снова ожил. Рамазан написал в три раза больше, чем в 2025-м'}],
+ [{k:'in',x:'Самый громкий день за всё время'},{k:'big',n:1629,c:'сообщений за сутки · 18 декабря 2022, воскресенье'},{k:'in',x:'Рамазан написал 545, Данабек — 424'},{k:'in',x:'И 835 сообщений из этого дня пришлись на время с полуночи до трёх ночи'}],
+ [{k:'in',x:'Ваш любимый час'},{k:'big',n:'22:00',s:1,c:'32 403 сообщения за пять лет — больше, чем в любой другой час'},{k:'hrs'},{k:'in',x:'Главная сова — <b class="nm">Мирас</b>: 16% сообщений с полуночи до пяти утра'},{k:'in',x:'Жаворонок — <b class="nm">Рахим</b>: 1 146 сообщений до 10 утра'}],
+ [{k:'in',x:'За пять лет в чат прилетело'},{k:'big',n:14280,c:'фото. 5 573 из них — Рамазан'},{k:'rnd'},{k:'voice'},{k:'in',x:'Стикеры — <b class="nm">Азимхан</b>, 976. Всего их 4 056'}],
+ [{k:'in',x:'Кто быстрее всех отвечает?'},{k:'big',n:'7 сек',s:1,c:'медиана Рамазана. Быстрее в чате никто не отвечает'},{k:'out',x:'он телефон вообще откладывает?'},{k:'in',x:'Дольше всех думает Рахим — 12 секунд. Тоже неплохо'}],
+ [{k:'in',x:'Самая долгая тишина в чате'},{k:'big',n:164,c:'часа без единого сообщения · с 24 по 31 января 2026'},{k:'in',x:'Тишину нарушил Мирас. Написал «Салам»'},{k:'in',x:'Чаще всех пропадали Рахим и Ерасыл — по 78 раз больше чем на три дня. Рекорд у Ерасыла: 19 дней в феврале 2026'}],
+ [{k:'in',x:'Слово всех времён'},{k:'big',n:'пиздец',s:1,c:'3 884 раза. Без вариантов'},{k:'in',x:'Дальше: нахуй — 3 384, ебать — 3 340, сука — 3 199'},{k:'in',x:'Из приличных — «завтра», 2 015 раз. Всё на потом'},{k:'in',x:'Чаще всех в чате вспоминали Азима: 2 876 раз. Мираса — 2 324, Дану — 2 036'}],
+ [{k:'in',x:'Эмодзи и реакции'},{k:'in',x:'Эмодзи в тексте №1 — 😂, 420 раз. Дальше 😭 и 🔥'},{k:'in',x:'А реакция у вас одна: ❤ — 3 490 раз. 👍 — 1 480'},{k:'in',x:'Самое залайканное сообщение — 6 ❤. Рамазан, 3 июля 2022'},{k:'quote'}],
+ [{k:'in',x:'Награды за пять лет'},
+  {k:'in',a:1,x:'<b>Монолог года</b> — Данабек. 89 сообщений подряд, никто не вклинился'},
+  {k:'in',a:1,x:'<b>Почемучка</b> — Ерасыл и Рахим. Каждое одиннадцатое сообщение — вопрос'},
+  {k:'in',a:1,x:'<b>Смех за кадром</b> — Мирас. «Ахах» и 😂 — 2 082 раза'},
+  {k:'in',a:1,x:'<b>Тамада</b> — Азимхан. 🎉 и 🥳 — 144 раза'},
+  {k:'in',a:1,x:'<b>Репост-машина</b> — Рамазан. 523 пересланных сообщения'}],
+ [{k:'in',x:'Итог одной строкой'},{k:'fin'}]
+];
+
+function mine(k){const m=ME[k],e=m.emoji[0],w=m.words,med=[[m.photo,'фото','фото','фото'],[m.round,'кружок','кружка','кружков'],[m.sticker,'стикер','стикера','стикеров'],[m.voice,'голосовое','голосовых','голосовых']].filter(r=>r[0]).map(r=>pl(r[0],r[1],r[2],r[3]));
+  return [
+   [{k:'in',x:`А теперь лично про тебя, ${m.name}`},{k:'big',n:m.n,c:`сообщений ${k==='arsen'?'за год':'за пять лет'}. ${m.rank}-е место в чате и ${String(m.share).replace('.',',')}% всего, что тут написано`},
+    {k:'in',x:`Твой день — ${ddm(m.topday)}: ${pl(m.topdayn,'сообщение','сообщения','сообщений')}. Твой час — ${String(m.hour).padStart(2,'0')}:00`},
+    {k:'in',x:`Твой главный собеседник — <b class="nm">${m.buddy[0]}</b>: ${fmt(m.buddy[1])} раз ты отвечал ему в первые две минуты`}],
+   [{k:'in',x:'Твоё слово года'},{k:'big',n:w[0][0],s:1,c:`${pl(w[0][1],'раз','раза','раз')}. Следом «${w[1][0]}» и «${w[2][0]}»`},
+    {k:'in',x:med.length?'Ты скинул: '+med.join(', '):'Медиа за год ты не кидал ни разу'},
+    {k:'in',x:e[1]>2?`Твой эмодзи — ${e[0]}, ${pl(e[1],'раз','раза','раз')}`:`Эмодзи ты почти не ставишь: один ${e[0]} за год`},
+    {k:'in',x:`Тебе поставили ${fmt(m.reacts)} ${m.reacts%10===1&&m.reacts%100!==11?'реакцию':'реакций'}, а отвечаешь ты обычно за ${m.resp} сек`}]
+  ];}
+/* ---------- render one message ---------- */
+function node(m){
+  const e=document.createElement('div'),T=`<span class="t">${now()}${m.k==='out'?tick:''}</span>`;
+  switch(m.k){
+   case 'out':e.className='m o';e.innerHTML=m.x+T;break;
+   case 'big':e.className='m big';e.innerHTML=`<span class="n${m.s?' s':''}">${typeof m.n==='number'?'0':m.n}</span><span class="c">${m.c}</span>${T}`;break;
+   case 'poll':e.className='m poll';{const rows=m.rows==='years'?years:people;e.innerHTML='<span class="nm">'+(m.t||'Кто сколько написал')+'</span>'+rows.map(([p,v])=>`<div class="pr"><div>${p}<span>${fmt(v)}</span></div><i data-w="${(v/rows.reduce((a,r)=>Math.max(a,r[1]),0)*100).toFixed(1)}"></i></div>`).join('')+T}break;
+   case 'hrs':e.className='m hrs';e.innerHTML='<span class="nm">Сообщения по часам</span><div class="hb">'+hours.map((v,i)=>`<i class="${i===22?'a':''}" data-h="${(v/32403*100).toFixed(1)}"></i>`).join('')+'</div><div class="hl"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>'+T;break;
+   case 'voice':e.className='m';e.innerHTML='<span class="nm">Мирас</span><div class="voice"><div class="pl"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></div><div><div class="wf">'+[8,14,20,12,22,16,9,18,24,13,7,15,21,11,17,23,10,14,19,8,12,16].map(h=>`<i style="height:${h}px"></i>`).join('')+'</div><div style="font-size:14px;color:#c9d4de;margin-top:3px">564 голосовых из 1 092. Больше половины — его</div></div></div>'+T;break;
+   case 'rnd':e.className='rnd';e.innerHTML='<div><b>1 393</b><span>кружков<br>от Рамазана</span></div>';break;
+   case 'quote':e.className='m';e.innerHTML='<span class="nm">Рамазан</span>ПЕРВЫМ 20, которые нажмут на ❤️ получат по 25.000₽!<span class="t">15:04</span><br><span class="rx">❤ 6</span><div style="font-size:13px;color:var(--dim);margin-top:5px">Деньги никто не получил</div>';break;
+   case 'fin':e.className='m fin';e.innerHTML='<div class="l">Пять лет и 317 304 сообщения. Чат всё ещё жив</div><div style="color:var(--dim);margin-top:12px">Увидимся в следующем году</div>';break;
+   default:e.className='m'+(m.a?' aw':'');e.innerHTML=m.x+T;
+  }
+  return e;
+}
+function grow(e,m){
+  if(m.k==='big'&&typeof m.n==='number'){const el=e.querySelector('.n'),t0=performance.now(),D=RM?1:900;
+    const f=t=>{const p=Math.min(1,(t-t0)/D);el.textContent=fmt(Math.round(m.n*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  if(m.k==='poll')e.querySelectorAll('i[data-w]').forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w+'%',120+k*70));
+  if(m.k==='hrs')e.querySelectorAll('i[data-h]').forEach((i,k)=>setTimeout(()=>i.style.height=Math.max(2,i.dataset.h)+'%',60+k*25));
+}
+
+/* ---------- timeline ---------- */
+let cur=-1,timers=[],raf=[],start=0,dur=0,paused=false,frozenAt=0,started=false,typingEl=null;
+let fills=[];
+function mkBars(){bars.innerHTML=S.map(()=>'<i><b></b></i>').join('');fills=[...bars.querySelectorAll('b')]}
+mkBars();
+function plan(i){let t=350;const out=S[i].map(m=>{const typing=m.k==='out'||m.k==='fin'?0:m.k==='big'?850:m.k==='in'?650:500,at=t+typing;
+  t=at+(m.k==='big'?900:m.k==='poll'||m.k==='hrs'?1100:m.k==='fin'?800:(m.x||'').length>60?1300:850);return {m,typing,at}});
+  return {items:out,end:i===S.length-1?Infinity:t+3200}}
+function clear(){timers.forEach(clearTimeout);raf.forEach(cancelAnimationFrame);timers=[];raf=[]}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function showTyping(on){
+  if(on&&!typingEl){typingEl=document.createElement('div');typingEl.className='m';typingEl.style.padding='0';typingEl.innerHTML='<div class="ty3"><i></i><i></i><i></i></div>';chat.append(typingEl);appear(typingEl);sub.textContent='печатает…';sub.className='ty'}
+  if(!on&&typingEl){typingEl.remove();typingEl=null;sub.textContent='итоги 2022–2026';sub.className=''}}
+function deliver(m){showTyping(false);const e=node(m);chat.append(e);appear(e,m.k==='out');grow(e,m);
+  play(m.k==='out'?'send':m.k==='fin'?'chord':'recv');
+  if(m.k==='fin'){const b=document.createElement('button');b.id='again';b.textContent='Посмотреть ещё раз';b.onclick=ev=>{ev.stopPropagation();play('pop');go(0)};chat.append(b);b.animate([{opacity:0},{opacity:1}],{duration:500,delay:900,fill:'forwards'})}}
+/* run slide i from `el` ms in (el>0 when resuming after a hold) */
+function run(i,el){
+  clear();showTyping(false);paused=false;cur=i;
+  const p=plan(i);dur=p.end;start=performance.now()-el;
+  p.items.forEach(({m,typing,at})=>{if(at<=el)return;
+    if(typing){if(at-typing>el)later(()=>showTyping(true),at-typing-el);else showTyping(true)}
+    later(()=>deliver(m),at-el)});
+  raf.push(requestAnimationFrame(function f(t){if(paused)return;const pr=Math.min(1,(t-start)/dur);fills[cur].style.width=(pr*100)+'%';
+    if(pr>=1&&cur<S.length-1){play('pop');go(cur+1);return}raf.push(requestAnimationFrame(f))}));
+}
+function go(i){if(i<0)i=0;if(i>=S.length)return;chat.innerHTML='';typingEl=null;fills.forEach((b,k)=>b.style.width=k<i?'100%':'0');run(i,0)}
+function hold(){if(paused||cur<0)return;frozenAt=performance.now()-start;clear();paused=true}
+function release(){if(paused)run(cur,frozenAt)}
+
+/* ---------- input: tap right = next, left third = back, hold = pause ---------- */
+function begin(k){
+  if(started)return;started=true;
+  if(k&&ME[k]){S.splice(S.length-1,0,...mine(k));mkBars();try{history.replaceState(null,'','#'+k)}catch(_){}}
+  try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=null}
+  cov.style.opacity='0';cov.style.pointerEvents='none';setTimeout(()=>cov.remove(),400);
+  play('pop');go(0);
+}
+let holdTimer=null,didHold=false;
+const skip=e=>e.target.closest('#mute,#again,#cov');
+st.addEventListener('pointerdown',e=>{if(skip(e)||!started)return;didHold=false;holdTimer=setTimeout(()=>{didHold=true;hold()},260)});
+st.addEventListener('pointerup',e=>{if(skip(e))return;
+  clearTimeout(holdTimer);if(didHold){didHold=false;release();return}
+  const r=st.getBoundingClientRect();
+  if(e.clientX-r.left<r.width*.3){play('pop');go(cur-1)}else if(cur<S.length-1){play('pop');go(cur+1)}});
+st.addEventListener('pointercancel',()=>{clearTimeout(holdTimer);if(didHold){didHold=false;release()}});
+st.addEventListener('contextmenu',e=>e.preventDefault());
+mute.addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('jw-muted',muted?'1':'0')}catch(_){}
+  if(!ac&&!muted){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}setMute();play('pop')});
+const who=document.getElementById('who');
+who.innerHTML=Object.entries(ME).map(([k,m])=>`<button data-k="${k}">${m.name}</button>`).join('');
+who.addEventListener('click',e=>{const b=e.target.closest('button');if(b)begin(b.dataset.k)});
+document.getElementById('anon').addEventListener('click',()=>begin());
+const h0=location.hash.slice(1);if(ME[h0]){const b=who.querySelector(`[data-k="${h0}"]`);b.style.background='var(--acc)';b.style.color='#fff';}
+addEventListener('keydown',e=>{
+  if(!started)return;
+  if(e.key==='ArrowRight'&&cur<S.length-1){play('pop');go(cur+1)}
+  if(e.key==='ArrowLeft'){play('pop');go(cur-1)}});
+document.addEventListener('visibilitychange',()=>{if(started)document.hidden?hold():release()});
+}
+</script>
+</body>
+</html>

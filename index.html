@@ -120,6 +120,28 @@ const snd={
 };
 const play=k=>{if(muted||!ac)return;try{if(ac.state==='suspended')ac.resume();snd[k]()}catch(e){}};
 
+
+/* ---------- background music: original phonk-style loop, synthesized (no files) ---------- */
+const mus={on:false,timer:null,next:0,step:0,gain:null,noise:null};
+const SPB=60/132/4;
+const KICK=[[0,7,10],[0,6,10,14]],SNR=[4,12],COW={0:698.5,3:698.5,6:622.3,8:523.3,11:622.3,14:698.5,16:698.5,19:784,22:698.5,24:622.3,27:523.3,30:622.3},BASS={0:43.65,10:43.65,16:51.9,26:38.9};
+function mOsc(type,f,t,d,peak,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,.005,peak,d);o.connect(g).connect(mus.gain);o.start(t);o.stop(t+d+.05);return g}
+function mNoise(t,d,peak,type,freq){const n=ac.createBufferSource();n.buffer=mus.noise;const f=ac.createBiquadFilter();f.type=type;f.frequency.value=freq;const g=ac.createGain();env(g,t,.003,peak,d);n.connect(f).connect(g).connect(mus.gain);n.start(t,Math.random()*.5);n.stop(t+d+.05)}
+function mStep(i,t){
+  const s=i%32,bar=s>>4,k=s&15;
+  if(KICK[bar].includes(k))mOsc('sine',150,t,.16,.9,42);
+  if(SNR.includes(k)){mNoise(t,.16,.28,'bandpass',1900);mOsc('triangle',210,t,.1,.18)}
+  if(k%2===0||k===15)mNoise(t,k%4===2?.09:.035,k%4===2?.07:.05,'highpass',7500);
+  if(COW[s]){const f=COW[s];mOsc('square',f,t,.22,.07);mOsc('square',f*1.504,t,.22,.05)}
+  if(BASS[s])mOsc('sine',BASS[s]*2,t,.5,.75,BASS[s]*1.9);
+}
+function mTick(){if(!mus.on)return;while(mus.next<ac.currentTime+.4){mStep(mus.step,mus.next);mus.next+=SPB;mus.step++}}
+function musicStart(){if(!ac||muted||mus.on)return;
+  if(!mus.gain){mus.gain=ac.createGain();mus.gain.gain.value=.55;mus.gain.connect(ac.destination);
+    mus.noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=mus.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  mus.on=true;mus.next=ac.currentTime+.1;mus.step=0;mus.timer=setInterval(mTick,100)}
+function musicStop(){mus.on=false;clearInterval(mus.timer)}
+
 /* ---------- spring easing (damping 0.82, response 0.38 s) ---------- */
 function springEase(z,resp,dur){const w=2*Math.PI/resp,wd=w*Math.sqrt(1-z*z),pts=[];for(let i=0;i<=40;i++){const t=i/40*dur;pts.push(+(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))).toFixed(4))}pts[40]=1;return 'linear('+pts.join(',')+')'}
 const EASE=CSS.supports('animation-timing-function','linear(0,1)')?springEase(.82,.38,.7):'cubic-bezier(.2,1.25,.35,1)';
@@ -148,12 +170,16 @@ const S=[
  [{k:'in',x:'7 июня 2023. Среда. Ночь, которую помнят все'},{k:'big',n:911,c:'сообщений за два часа ночи, с 00:00 до 02:00'},{k:'in',x:'Рамазан и Ерасыл ругались из-за алмазов и сундука в майнкрафте, остальные подливали масла'},{k:'in',x:'Мирас в самый разгар: «Вы че дебилы из за майна так ссорится»'},{k:'in',x:'Азимхан за весь день написал 17 сообщений, Рахим — 4. Они просто смотрели'}],
  [{k:'in',x:'Футбол. Здесь все эксперты'},{k:'big',n:1307,c:'сообщений про Месси, Мбаппе, Реал, Барсу и Холланда. 707 из них в 2023-м'},{k:'in',x:'31 октября 2023 — 1 422 сообщения. «Месси» там прозвучало 21 раз'},{k:'in',x:'Мирас в тот день: «Вот бы Мбаппе никогда не перешел в Реал»'}],
  [{k:'in',x:'Сообщение, которое вызвало больше всего ответов'},{k:'big',n:30,c:'ответов на одно сообщение. Рекорд чата'},{k:'q',a:'Данабек',x:'кинь фотки с тэсти бук',tm:'23:36',r:'30 ответов',d:'8 апреля 2022'},{k:'in',x:'Рамазан ответил через три секунды. Сразу семью фотками'}],
+ [{k:'in',x:'Сообщения, над которыми ржали сразу трое. Вспоминайте'},{k:'q',a:'Ерасыл',x:'Первый кабан в истории полетевший в космос',d:'20 октября 2022'},{k:'q',a:'Ерасыл',x:'ПОТОМУ ЧТО ОН ОДИН РАЗ ОТКРЫЛ СУНДУК В ЗАБРОШЕННОЙ ШАХТЕ МОЕЙ',d:'7 июня 2023, ночь майнкрафта'},{k:'q',a:'Рамазан',x:'следователь диас антидиета',d:'12 июня 2022'},{k:'q',a:'Данабек',x:'я короче за его счет люля кебаб похавал и лимонад попил',d:'4 февраля 2023'},{k:'q',a:'Азимхан',x:'Завтра с таким песнями фул кринж будет',d:'8 сентября 2022'}],
+ [{k:'in',x:'Ещё из той же серии'},{k:'q',a:'Мирас',x:'Ерсаин извините а какая у вас песня играет',d:'30 сентября 2024'},{k:'q',a:'Рамазан',x:'Но следующее апл ливерпуль же выиграет',d:'26 августа 2023'},{k:'q',a:'Ерасыл',x:'Даже азима не подписал',d:'5 сентября 2024'},{k:'q',a:'Данабек',x:'У мираса и Арсена другая война',d:'7 июня 2023, ночь майнкрафта'}],
  [{k:'in',x:'Рекорд по спаму'},{k:'big',n:139,c:'сообщений за одну минуту. 27 августа 2022. 119 из них — просто «Оо»'},{k:'in',x:'Автор — Мирас'},{k:'in',x:'А 20 сентября 2022 он же закинул в чат 110 фото и видео за минуту'}],
  [{k:'in',x:'Чат ни разу не молчал целые сутки'},{k:'big',n:443,c:'дня подряд хоть одно сообщение. С 13 марта 2022 по 29 мая 2023'},{k:'in',x:'Это больше года и двух месяцев. Многие отношения столько не держатся'}],
  [{k:'in',x:'За пять лет в чат прилетело'},{k:'big',n:14280,c:'фото. 5 573 из них — Рамазан'},{k:'rnd'},{k:'voice'},{k:'in',x:'Стикеры — <b class="nm">Азимхан</b>, 976. Всего их 4 056'}],
  [{k:'in',x:'Слово всех времён'},{k:'big',n:'пиздец',s:1,c:'3 884 раза. Без вариантов'},{k:'in',x:'Дальше: нахуй — 3 384, ебать — 3 340, сука — 3 199'},{k:'in',x:'Из приличных — «завтра», 2 015 раз. Всё на потом'}],
  [{k:'in',x:'А теперь честно про мат'},{k:'big',n:'14,3%',s:1,c:'сообщений с матом. Это 41 860 штук, каждое седьмое'},{k:'in',x:'Самый матерный — Данабек, 17,8%'},{k:'in',x:'Самый культурный — Рахим, 9%. Арсен ещё скромнее, 5,9%, но он здесь только год'}],
  [{k:'in',x:'Кто орёт?'},{k:'big',n:'9,9%',s:1,c:'сообщений Мираса написаны КАПСОМ. Каждое десятое'},{k:'in',x:'Данабек — 7,5%, Рамазан — 7,3%'},{k:'in',x:'Рахим — 0,4%. Рахим вообще не повышает голос'}],
+ [{k:'in',x:'А теперь с матом. Цензуры нет'},{k:'q',a:'Ерасыл',x:'Ты вообще свое ебало не раскрывай',d:'7 июня 2023, ночь майнкрафта'},{k:'q',a:'Рамазан',x:'лучше бы ты не приглашал меня',d:'7 июня 2023, ночь майнкрафта'},{k:'q',a:'Рамазан',x:'Я тебе еблет захуярю',d:'24 января 2024'},{k:'q',a:'Рамазан',x:'Пошли жрыщь ебанный',d:'4 января 2026'},{k:'q',a:'Мирас',x:'Кто с новым годом поздравит тот ебанный п***р',d:'1 января 2026, 00:00:01. Первое сообщение года'}],
+ [{k:'in',x:'И напоследок подколки. Без пощады'},{k:'q',a:'Рамазан',x:'ПОМНИТЕ АЗИМ БРОЧИЛ И ЕГО СЕСТРА СПАЛИЛА',d:'6 июля 2023'},{k:'q',a:'Рамазан',x:'Бля заебался дрочить похуй усну',d:'25 июля 2023'},{k:'q',a:'Рамазан',x:'МИРАС ТВ НИЖЕ ЧЛЕНА НАХУЦ',d:'14 августа 2023'},{k:'q',a:'Рамазан',x:'Член Больше чем мирас',d:'14 августа 2023'}],
  [{k:'in',x:'Кого вы вспоминаете чаще всех'},{k:'big',n:3635,c:'раз в чате назвали Азима по имени'},{k:'in',x:'Дальше Данабек — 3 196, Мирас — 2 625, Ерасыл — 2 156'},{k:'in',x:'Рамазан называл Данабека 1 633 раза, а Азима — 1 571'},{k:'in',x:'А Рахима вспоминают реже всех — 547 раз. Рахим, ты там?'}],
  [{k:'in',x:'Главная пара чата'},{k:'big',n:3943,c:'раза Данабек отвечал Рамазану реплаем'},{k:'in',x:'Мирас Рамазану — 3 425. Рамазан Данабеку — 2 908'},{k:'in',x:'Вывод простой: все отвечают Рамазану, а Рамазан отвечает Данабеку'}],
  [{k:'in',x:'У каждого есть одно сообщение, которое он пишет чаще всего'},{k:'list',t:'Фирменное',rows:[['Данабек','«да» — 929 раз'],['Ерасыл','«ок» — 538'],['Азимхан','«го» — 458'],['Рамазан','«азим» — 442. Просто имя, без продолжения'],['Мирас','«ааа» — 386'],['Рахим','«джиги» — 121']]}],
@@ -194,7 +220,7 @@ function node(m){
    case 'voice':e.className='m';e.innerHTML='<span class="nm">Мирас</span><div class="voice"><div class="pl"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></div><div><div class="wf">'+[8,14,20,12,22,16,9,18,24,13,7,15,21,11,17,23,10,14,19,8,12,16].map(h=>`<i style="height:${h}px"></i>`).join('')+'</div><div style="font-size:14px;color:#c9d4de;margin-top:3px">564 голосовых из 1 092. Больше половины — его</div></div></div>'+T;break;
    case 'rnd':e.className='rnd';e.innerHTML='<div><b>1 393</b><span>кружков<br>от Рамазана</span></div>';break;
    case 'list':e.className='m ls';e.innerHTML='<span class="nm">'+m.t+'</span>'+m.rows.map(r=>`<div class="lr"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')+T;break;
-   case 'q':e.className='m';e.innerHTML=`<span class="nm">${m.a}</span>${m.x}<span class="t">${m.tm}</span><br>${m.r?`<span class="rx">${m.r}</span>`:''}<div class="qd">${m.d}</div>`;break;
+   case 'q':e.className='m';e.innerHTML=`<span class="nm">${m.a}</span>${m.x}${m.tm?`<span class="t">${m.tm}</span><br>`:''}${m.r?`<span class="rx">${m.r}</span>`:''}<div class="qd">${m.d}</div>`;break;
    case 'quote':e.className='m';e.innerHTML='<span class="nm">Рамазан</span>ПЕРВЫМ 20, которые нажмут на ❤️ получат по 25.000₽!<span class="t">15:04</span><br><span class="rx">❤ 6</span><div style="font-size:13px;color:var(--dim);margin-top:5px">Деньги никто не получил</div>';break;
    case 'fin':e.className='m fin';e.innerHTML='<div class="l">Пять лет и 317 304 сообщения. Чат всё ещё жив</div><div style="color:var(--dim);margin-top:12px">Увидимся в следующем году</div>';break;
    default:e.className='m'+(m.a?' aw':'');e.innerHTML=m.x+T;
@@ -243,6 +269,7 @@ function begin(k){
   if(started)return;started=true;
   if(k&&ME[k]){S.splice(S.length-1,0,...mine(k));mkBars();try{history.replaceState(null,'','#'+k)}catch(_){}}
   try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=null}
+  musicStart();
   cov.style.opacity='0';cov.style.pointerEvents='none';setTimeout(()=>cov.remove(),400);
   play('pop');go(0);
 }
@@ -256,7 +283,7 @@ st.addEventListener('pointerup',e=>{if(skip(e))return;
 st.addEventListener('pointercancel',()=>{clearTimeout(holdTimer);if(didHold){didHold=false;release()}});
 st.addEventListener('contextmenu',e=>e.preventDefault());
 mute.addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('jw-muted',muted?'1':'0')}catch(_){}
-  if(!ac&&!muted){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}setMute();play('pop')});
+  if(!ac&&!muted){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}setMute();if(muted)musicStop();else if(started)musicStart();play('pop')});
 const who=document.getElementById('who');
 who.innerHTML=Object.entries(ME).map(([k,m])=>`<button data-k="${k}">${m.name}</button>`).join('');
 who.addEventListener('click',e=>{const b=e.target.closest('button');if(b)begin(b.dataset.k)});
@@ -266,7 +293,7 @@ addEventListener('keydown',e=>{
   if(!started)return;
   if(e.key==='ArrowRight'&&cur<S.length-1){play('pop');go(cur+1)}
   if(e.key==='ArrowLeft'){play('pop');go(cur-1)}});
-document.addEventListener('visibilitychange',()=>{if(started)document.hidden?hold():release()});
+document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){hold();if(ac&&mus.on)ac.suspend()}else{if(ac)ac.resume();release()}});
 }
 </script>
 </body>
